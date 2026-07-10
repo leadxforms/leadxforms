@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LeadXForms — WordPress Form Builder & Lead Management CRM</title>
+
+<meta name="description" content="LeadXForms is a WordPress Form Builder and Lead Management CRM that centralizes submissions across multiple websites, blocks keyword spam, and automates CRM workflows from one streamlined dashboard.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="LeadXForms">
+
+<link rel="canonical" href="https://leadxforms.com/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="LeadXForms — WordPress Form Builder & Lead Management CRM">
+<meta property="og:description" content="Build forms, manage leads, block spam, and automate CRM workflows from one centralized WordPress dashboard.">
+<meta property="og:url" content="https://leadxforms.com/">
+<meta property="og:site_name" content="LeadXForms">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeadXForms — WordPress Form Builder & Lead Management CRM">
+<meta name="twitter:description" content="Centralized lead management, keyword spam blocking, multi-site visibility, and CRM automation for WordPress.">
+
+<!-- Schema -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"LeadXForms",
+  "url":"https://leadxforms.com/",
+  "applicationCategory":"BusinessApplication",
+  "operatingSystem":"WordPress",
+  "description":"LeadXForms is a WordPress Form Builder and Lead Management CRM that centralizes submissions, blocks keyword spam, and automates CRM workflows.",
+  "offers":{
+    "@type":"Offer",
+    "priceCurrency":"USD"
+  }
+}
+</script>
+
+<style>
+:root{
+    --primary:#2563eb;
+    --primary-dark:#1d4ed8;
+    --dark:#0f172a;
+    --text:#334155;
+    --muted:#64748b;
+    --light:#f8fafc;
+    --border:#e2e8f0;
+    --success:#16a34a;
+    --radius:16px;
+    --container:1200px;
+    --shadow:0 12px 30px rgba(15,23,42,.08);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+@media (prefers-reduced-motion: reduce){
+    html{
+        scroll-behavior:auto;
+    }
+}
+
+body{
+    font-family:Inter,Segoe UI,Arial,sans-serif;
+    line-height:1.7;
+    color:var(--text);
+    background:#fff;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+.container{
+    width:min(92%, var(--container));
+    margin:auto;
+}
+
+header{
+    position:sticky;
+    top:0;
+    z-index:999;
+    background:#fff;
+    border-bottom:1px solid var(--border);
+}
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 0;
+}
+
+.logo{
+    font-size:1.7rem;
+    font-weight:800;
+    color:var(--dark);
+}
+
+.nav-links{
+    display:flex;
+    gap:28px;
+}
+
+.nav-links a{
+    font-weight:600;
+    color:var(--dark);
+}
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:14px 24px;
+    border-radius:10px;
+    font-weight:700;
+    transition:.25s;
+}
+
+.btn-primary{
+    background:var(--primary);
+    color:#fff;
+}
+
+.btn-primary:hover{
+    background:var(--primary-dark);
+}
+
+.btn-outline{
+    border:1px solid var(--border);
+    color:var(--dark);
+}
+
+.hero{
+    padding:100px 0;
+    background:linear-gradient(180deg,#f8fbff 0%,#ffffff 100%);
+}
+
+.hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:60px;
+    align-items:center;
+}
+
+.hero h1{
+    font-size:clamp(2.6rem,5vw,4.5rem);
+    line-height:1.1;
+    color:var(--dark);
+    margin-bottom:20px;
+}
+
+.hero p{
+    color:var(--muted);
+    font-size:1.15rem;
+    margin-bottom:30px;
+}
+
+.checklist{
+    list-style:none;
+    display:grid;
+    gap:12px;
+    margin-bottom:30px;
+}
+
+.checklist li{
+    position:relative;
+    padding-left:28px;
+}
+
+.checklist li::before{
+    content:"✓";
+    position:absolute;
+    left:0;
+    color:var(--success);
+    font-weight:700;
+}
+
+.hero-card{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:35px;
+    box-shadow:var(--shadow);
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+}
+
+.stat{
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:18px;
+}
+
+.stat strong{
+    display:block;
+    font-size:1.8rem;
+    color:var(--primary);
+}
+
+section{
+    padding:90px 0;
+}
+
+.section-title{
+    text-align:center;
+    max-width:800px;
+    margin:0 auto 55px;
+}
+
+.section-title h2{
+    color:var(--dark);
+    font-size:2.4rem;
+    margin-bottom:12px;
+}
+
+.section-title p{
+    color:var(--muted);
+}
+
+.grid-3{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+}
+
+.card{
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:32px;
+    background:#fff;
+}
+
+.card h3{
+    color:var(--dark);
+    margin-bottom:15px;
+}
+
+.card p{
+    color:var(--muted);
+}
+
+.alt-bg{
+    background:var(--light);
+}
+
+.two-col{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+.faq{
+    display:grid;
+    gap:18px;
+    margin-top:40px;
+}
+
+.faq-item{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:22px;
+}
+
+.faq-item h3{
+    margin-bottom:10px;
+    color:var(--dark);
+}
+
+.cta{
+    background:var(--dark);
+    color:#fff;
+    text-align:center;
+    border-radius:20px;
+    padding:60px;
+}
+
+.cta h2{
+    margin-bottom:15px;
+    font-size:2.4rem;
+}
+
+.cta p{
+    max-width:700px;
+    margin:auto auto 25px;
+}
+
+.contact-email{
+    font-size:1.1rem;
+    font-weight:700;
+}
+
+footer{
+    padding:50px 0;
+    background:#0f172a;
+    color:#cbd5e1;
+}
+
+.footer-content{
+    text-align:center;
+}
+
+.footer-content h3{
+    color:#fff;
+    margin-bottom:10px;
+}
+
+.footer-content p{
+    margin-bottom:8px;
+}
+
+@media(max-width:992px){
+
+.hero-grid,
+.grid-3,
+.two-col{
+    grid-template-columns:1fr;
+}
+
+.nav-links{
+    display:none;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+<nav class="navbar">
+
+<div class="logo">LeadXForms</div>
+
+<div class="nav-links">
+<a href="#home">Home</a>
+<a href="#features">Features</a>
+<a href="#about">Why LeadXForms</a>
+<a href="#faq">FAQ</a>
+<a href="#contact">Contact</a>
+</div>
+
+</nav>
+</div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+<div class="container">
+
+<div class="hero-grid">
+
+<div>
+
+<h1>Build the form. Own the lead. Stop digging through your inbox.</h1>
+
+<p>
+LeadXForms helps businesses, agencies, and freelancers centralize WordPress form submissions, eliminate keyword spam, and automate lead workflows from one organized dashboard. Manage every lead from multiple websites without jumping between admin panels.
+</p>
+
+<ul class="checklist">
+<li>Multi-site lead management from one dashboard</li>
+<li>Built-in keyword, domain, and pattern spam blocking</li>
+<li>CRM automation through direct API workflows</li>
+<li>No required add-ons or hidden feature unlocks</li>
+<li>Zero front-end tracking scripts or tracking pixels</li>
+<li>Core-tested before every WordPress release deployment</li>
+<li>Typical support response within 24 hours</li>
+</ul>
+
+<div style="display:flex;gap:14px;flex-wrap:wrap;">
+<a href="#contact" class="btn btn-primary">Get Started</a>
+<a href="#features" class="btn btn-outline">View Features</a>
+</div>
+
+</div>
+
+<div class="hero-card">
+
+<h2 style="margin-bottom:25px;">Built for Modern WordPress Lead Management</h2>
+
+<div class="stats">
+
+<div class="stat">
+<strong>1</strong>
+Standalone Plugin
+</div>
+
+<div class="stat">
+<strong>0</strong>
+Tracking Scripts
+</div>
+
+<div class="stat">
+<strong>24h</strong>
+Support Response
+</div>
+
+<div class="stat">
+<strong>100%</strong>
+Lead Ownership
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section id="features">
+<div class="container">
+
+<div class="section-title">
+<h2>Everything Needed to Capture and Manage Leads</h2>
+<p>
+LeadXForms combines form building, centralized lead visibility, spam prevention, and workflow automation in one streamlined WordPress solution.
+</p>
+</div>
+
+<div class="grid-3">
+
+<article class="card">
+<h3>Centralized Multi-Site Dashboard</h3>
+<p>
+View and manage submissions from multiple WordPress websites in one location. Filter by site, form, date, source, or status without opening multiple admin areas.
+</p>
+</article>
+
+<article class="card">
+<h3>Keyword Spam Protection</h3>
+<p>
+Block spam before it reaches your inbox. Use keyword filtering, domain restrictions, and pattern-based rules to stop unwanted submissions without relying on CAPTCHA.
+</p>
+</article>
+
+<article class="card">
+<h3>CRM Workflow Automation</h3>
+<p>
+Automatically send qualified leads into external CRM systems through API-driven workflows, helping teams respond faster and reduce manual data handling.
+</p>
+</article>
+
+</div>
+
+</div>
+</section>
+
+<section class="alt-bg" id="about">
+<div class="container">
+
+<div class="section-title">
+<h2>Built by Developers Frustrated With Plugin Bloat</h2>
+<p>
+LeadXForms was created to replace fragile multi-plugin stacks with a cleaner and more reliable approach to lead capture and management.
+</p>
+</div>
+
+<div class="two-col">
+
+<div class="card">
+<h3>Performance First</h3>
+<p>
+Scripts execute only when forms are active on a page, helping minimize unnecessary resource usage and maintain a faster browsing experience for visitors.
+</p>
+</div>
+
+<div class="card">
+<h3>Clean Architecture</h3>
+<p>
+A lean database structure, no dependency chains, and no hidden feature unlocks help keep management simple while reducing maintenance overhead.
+</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section id="faq">
+<div class="container">
+
+<div class="section-title">
+<h2>Frequently Asked Questions</h2>
+<p>
+Common questions from agencies, business owners, and WordPress professionals.
+</p>
+</div>
+
+<div class="faq">
+
+<div class="faq-item">
+<h3>Does LeadXForms slow down my website?</h3>
+<p>
+No. LeadXForms is designed with performance in mind and only loads assets where forms are actively used.
+</p>
+</div>
+
+<div class="faq-item">
+<h3>Do I need coding experience?</h3>
+<p>
+No. Most users can build forms, manage leads, and configure automations without writing code.
+</p>
+</div>
+
+<div class="faq-item">
+<h3>Can I manage leads from multiple websites?</h3>
+<p>
+Yes. LeadXForms centralizes submissions from multiple WordPress websites into one manageable dashboard.
+</p>
+</div>
+
+<div class="faq-item">
+<h3>How is spam handled?</h3>
+<p>
+The platform includes keyword, domain, and pattern-based spam controls that help stop unwanted submissions before they enter your workflow.
+</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+
+<div class="cta">
+
+<h2>Ready to Take Control of Your Leads?</h2>
+
+<p>
+Build forms, organize submissions, reduce spam, and automate workflows using a WordPress-native platform focused on lead ownership and operational simplicity.
+</p>
+
+<p class="contact-email">
+<a href="mailto:support@leadxforms.com">support@leadxforms.com</a>
+</p>
+
+</div>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+
+<div class="footer-content">
+<h3>LeadXForms</h3>
+<p><a href="https://www.leadxforms.com/">https://www.leadxforms.com/</a></p>
+<p>support@leadxforms.com</p>
+<p>© 2026 LeadXForms. All Rights Reserved.</p>
+</div>
+
+</div>
+</footer>
+
+</body>
+</html>
